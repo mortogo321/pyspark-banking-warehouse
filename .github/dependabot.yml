@@ -1,7 +1,8 @@
 version: 2
 
 # pyspark (pyproject.toml, uv.lock) and the apache/spark base image must stay on the same version,
-# so Python and Docker updates arrive together in one PR.
+# so Python and Docker updates arrive together in one PR. Majors are ignored there: Dependabot opens
+# no separate PR for anything a multi-ecosystem group leaves out, so upgrade those by hand.
 multi-ecosystem-groups:
   spark:
     schedule:
@@ -12,18 +13,26 @@ updates:
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: spark
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker
     # Dockerfile lives in docker/, not at the repo root.
     directory: /docker
     patterns: ["*"]
     multi-ecosystem-group: spark
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Minor and patch updates share one PR; each major gets its own.
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: [minor, patch]
