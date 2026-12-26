@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mortogo321/pyspark-banking-warehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/mortogo321/pyspark-banking-warehouse/actions/workflows/ci.yml)
 [![Python 3.12-3.14](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://www.python.org/downloads/)
-[![Spark 4.2.0](https://img.shields.io/badge/spark-4.2.0-orange.svg)](https://spark.apache.org/)
+[![Spark 4.3.0](https://img.shields.io/badge/spark-4.3.0-orange.svg)](https://spark.apache.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A Docker-first data-engineering showcase: a synthetic banking data lake on

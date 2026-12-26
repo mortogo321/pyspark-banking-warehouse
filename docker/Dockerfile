@@ -1,11 +1,11 @@
-# Spark 4.2.0's bundled Hadoop client is 3.5.0 (verified via /opt/spark/RELEASE
+# Spark 4.3.0's bundled Hadoop client is 3.5.0 (verified via /opt/spark/RELEASE
 # and /opt/spark/jars/hadoop-client-api-*.jar in the base image), so the S3A
 # connector is pinned to the same version. Hadoop 3.4+ S3A is built on AWS SDK
 # v2: its dependencies are software.amazon.awssdk:bundle (not the v1
 # aws-java-sdk-bundle) and analyticsaccelerator-s3, at the versions declared in
 # hadoop-project-3.5.0.pom (aws-java-sdk-v2.version /
 # amazon-s3-analyticsaccelerator-s3.version). Bump all four together.
-FROM apache/spark:4.2.0-python3
+FROM apache/spark:4.3.0-python3
 
 USER root
 
@@ -28,7 +28,7 @@ RUN curl -fsSL -o /opt/spark/jars/hadoop-aws-${HADOOP_AWS_VERSION}.jar \
 
 # pyspark itself is already provided by the base image; only the test runner
 # and the seed job's S3 bucket-creation helper are added on top. Ranges match
-# pyproject.toml so image rebuilds stay up-to-date via Dependabot (pip).
+# pyproject.toml so image rebuilds stay up-to-date via Dependabot (uv).
 RUN pip install --no-cache-dir "pytest>=8,<10" "boto3>=1.34,<2"
 
 # spark-submit sets these up for its own driver subprocess, but a bare
