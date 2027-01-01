@@ -28,7 +28,7 @@ RUN curl -fsSL -o /opt/spark/jars/hadoop-aws-${HADOOP_AWS_VERSION}.jar \
 
 # pyspark itself is already provided by the base image; only the test runner
 # and the seed job's S3 bucket-creation helper are added on top. Ranges match
-# pyproject.toml so image rebuilds stay up-to-date via Dependabot (uv).
+# pyproject.toml.
 RUN pip install --no-cache-dir "pytest>=8,<10" "boto3>=1.34,<2"
 
 # spark-submit sets these up for its own driver subprocess, but a bare
